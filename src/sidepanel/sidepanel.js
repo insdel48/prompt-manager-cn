@@ -1888,9 +1888,23 @@ function displayPrompts(prompts, totalCount = prompts.length) {
       descSpan.textContent = description;
       textWrap.appendChild(descSpan);
     }
+
+    // COMMENT: Keep the full prompt available on hover without making every row tall by default.
+    const preview = document.createElement('div');
+    preview.className = 'spm-prompt-preview';
+    preview.setAttribute('role', 'tooltip');
+    const previewLabel = document.createElement('span');
+    previewLabel.className = 'spm-prompt-preview-label';
+    previewLabel.textContent = '完整提示词';
+    const previewContent = document.createElement('pre');
+    previewContent.className = 'spm-prompt-preview-content';
+    previewContent.textContent = prompt.content || '';
+    preview.append(previewLabel, previewContent);
+    textWrap.appendChild(preview);
+
     li.appendChild(textWrap);
     li.appendChild(buildPromptListItemActions(prompt));
-    li.title = '点击复制提示词';
+    li.title = '悬停查看完整提示词，点击复制';
 
     li.addEventListener('click', () => {
       handlePromptRowClick(prompt).catch(console.error);

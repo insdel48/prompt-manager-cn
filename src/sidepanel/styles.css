@@ -2654,6 +2654,43 @@ button.main:hover {
   overflow: hidden;
 }
 
+/* Full prompt preview — expands only while the pointer is over a row. */
+#prompt-list li .spm-prompt-preview {
+  display: none;
+  margin-top: 9px;
+  padding: 10px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: #f8fafc;
+  text-align: left;
+}
+
+#prompt-list li:hover .spm-prompt-preview,
+#prompt-list li:focus-within .spm-prompt-preview {
+  display: block;
+}
+
+#prompt-list li .spm-prompt-preview-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+#prompt-list li .spm-prompt-preview-content {
+  max-height: min(46vh, 360px);
+  margin: 0;
+  overflow: auto;
+  color: var(--text-body);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* Empty state — class-based kbd chips replace inline styles */
 #empty-state h3 {
   font-size: 14px;
@@ -2748,6 +2785,15 @@ button.main:hover {
 
   #prompt-list li .spm-prompt-description {
     color: #a0aec0;
+  }
+
+  #prompt-list li .spm-prompt-preview {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  #prompt-list li .spm-prompt-preview-content {
+    color: #e2e8f0;
   }
 
   #prompt-list li .prompt-list-number {
